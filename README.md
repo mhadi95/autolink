@@ -69,7 +69,7 @@ npm install
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file in the backend directory:
+The `.env` files are included in both `backend/` and `frontend/` for testing. Update values if needed:
 ```
 NODE_ENV=development
 PORT=5000
