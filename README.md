@@ -55,8 +55,8 @@ autolink/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/autolink-api.git
-cd autolink-api
+git clone https://github.com/<your-username>/autolink.git
+cd autolink
 ```
 
 ### 2. Install dependencies
