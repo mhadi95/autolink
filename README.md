@@ -1,4 +1,4 @@
-# AutoLink – Vehicle Rental System API
+# AutoLink – Vehicle Rental System
 
 **CSC337 – Advanced Web Technologies | Spring 2026**
 **Group Members:** Muhammad Hadi (FA23-BSE-065) | Muhammad Umer-bin-Zarrar (FA23-BSE-081)
@@ -7,7 +7,7 @@
 
 ## Project Overview
 
-AutoLink is a RESTful API backend for a vehicle rental marketplace in Pakistan. It connects **Dealers** (who manage vehicle listings) and **Customers** (who book vehicles). Built with Node.js, Express, MongoDB (Mongoose), and JWT authentication.
+AutoLink is a full-stack vehicle rental marketplace in Pakistan. It connects **Dealers** (who manage vehicle listings) and **Customers** (who book vehicles). The backend is built with Node.js, Express, MongoDB (Mongoose), and JWT authentication, and the frontend is built with React.
 
 ---
 
@@ -22,6 +22,7 @@ AutoLink is a RESTful API backend for a vehicle rental marketplace in Pakistan. 
 | Validation     | express-validator                   |
 | Security       | helmet, cors, express-rate-limit    |
 | Logging        | morgan                              |
+| Frontend       | React + Vite                        |
 
 ---
 
@@ -29,45 +30,23 @@ AutoLink is a RESTful API backend for a vehicle rental marketplace in Pakistan. 
 
 ```
 autolink/
-├── src/
-│   ├── config/
-│   │   └── db.js                    # MongoDB connection
-│   ├── controllers/
-│   │   ├── auth.controller.js
-│   │   ├── user.controller.js
-│   │   ├── vehicle.controller.js
-│   │   ├── booking.controller.js
-│   │   └── review.controller.js
-│   ├── middleware/
-│   │   ├── auth.middleware.js       # protect + authorize
-│   │   ├── error.middleware.js      # globalErrorHandler + notFound
-│   │   ├── rateLimiter.middleware.js
-│   │   └── validate.middleware.js
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Vehicle.js
-│   │   ├── Booking.js
-│   │   └── Review.js
-│   ├── routes/
-│   │   ├── auth.routes.js
-│   │   ├── user.routes.js
-│   │   ├── vehicle.routes.js
-│   │   ├── booking.routes.js
-│   │   └── review.routes.js
-│   ├── validators/
-│   │   ├── auth.validator.js
-│   │   ├── user.validator.js
-│   │   ├── vehicle.validator.js
-│   │   ├── booking.validator.js
-│   │   └── review.validator.js
-│   ├── utils/
-│   │   ├── AppError.js
-│   │   └── asyncHandler.js
-│   ├── app.js
-│   └── server.js
-├── .env
-├── .gitignore
-└── package.json
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   ├── validators/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env
+│   └── package.json
+└── frontend/
+  ├── src/
+  ├── index.html
+  └── package.json
 ```
 
 ---
@@ -82,11 +61,15 @@ cd autolink-api
 
 ### 2. Install dependencies
 ```bash
+cd backend
+npm install
+
+cd ../frontend
 npm install
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file in the root directory:
+Create a `.env` file in the backend directory:
 ```
 NODE_ENV=development
 PORT=5000
@@ -96,26 +79,15 @@ JWT_EXPIRES_IN=7d
 FRONTEND_URL=http://localhost:3000
 ```
 
-### 4. Run the server
+### 4. Run the apps
 ```bash
-# Development (with nodemon)
+# Backend (development)
+cd backend
 npm run dev
 
-# Production
-npm start
-```
-
----
-
-## GitHub Setup (First Time)
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: AutoLink API"
-git branch -M main
-git remote add origin https://github.com/<your-username>/autolink-api.git
-git push -u origin main
+# Frontend (development)
+cd ../frontend
+npm run dev
 ```
 
 ---
