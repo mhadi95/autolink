@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+.env
+**/.env
+npm-debug.log
+**/npm-debug.log
+.DS_Store
+**/.DS_Store
+build/
+**/build/
+dist/
+**/dist/
